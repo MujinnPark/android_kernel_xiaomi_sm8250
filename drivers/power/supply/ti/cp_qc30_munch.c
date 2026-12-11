@@ -1216,7 +1216,7 @@ void cp_statemachine(unsigned int port)
 				pr_info("vbus:%d, retry_times:%d, tuning...\n",
 					pm_state.bq2597x.vbus_volt,
 					tune_vbus_retry);
-#ifdef CONFIG_CHARGER_LN8000
+#if defined(CONFIG_CHARGER_LN8000) || IS_ENABLED(CONFIG_CHARGER_LN8000_MUNCH)
 			} else if (pm_state.bq2597x.vbus_volt <
 				   (pm_state.bq2597x.vbat_volt * 2 +
 				    BUS_VOLT_INIT_UP - 50)) {
